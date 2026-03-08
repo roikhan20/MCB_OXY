@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCB OXY</title>
+    <link rel="stylesheet" href="produk.css">
+    <link rel="icon" href="gambar/logo 2.jpeg" type="image/icon">
+
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <img src="gambar/logo 2.jpeg" alt="logomcb" class="logo-navbar"> <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="produk.html">Produk Kami</a></li>
+                <li><a href="kontak-kami.html">Kontak Kami</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="image-container">
+        <img src="gambar/toko.jpg" alt="Toko MCB OXY" class="bg-image"> <div class="text-overlay">
+            <p>Selamat Datang Di MCB OXY!</p>
+            <p>Berikut Daftar Produk Kami</p>
+        </div>
+    </div>
+
+    <div class="produk-section"> <h2>Produk Kami</h2>
+
+        <h3>Oksigen</h3>
+        <div class="oksigen produk-container">
+            <a href="detail-produk.html?id=oksigen-o2" class="produk-box">
+                <h4>O<sub>2</sub></h4>
+                <span></span>
+                <p>Oxygen</p>
+            </a>
+            <a href="detail-produk.html?id=nitrogen-n2" class="produk-box">
+                <h4>N<sub>2</sub></h4>
+                <span></span>
+                <p>Nitrogen</p>
+
+            </a>
+            <a href="detail-produk.html?id=acetylene-c2h2" class="produk-box">
+                <h4>C<sub>2</sub>H<sub>2</sub></h4>
+                <span></span>
+                <p>Acetylene</p>
+            </a>
+            <a href="detail-produk.html?id=argon-ar" class="produk-box">
+                <h4>Ar</h4>
+                <span></span>
+                <p>Argon</p>
+            </a>
+        </div>
+
+        <h3>Aqua</h3>
+        <div class="aqua produk-container">
+            <a href="detail-produk.html?id=aqua-galon" class="produk-box">
+                <h4>Aqua Galon</h4>
+                <span></span>
+                <p>Aqua 19L</p>
+            </a>
+            <a href="detail-produk.html?id=aqua-gelas" class="produk-box">
+                <h4>Aqua Gelas</h4>
+                <span></span>
+                <p>Isi 48pcs</p>
+            </a>
+            <a href="detail-produk.html?id=aqua-botol" class="produk-box">
+                <h4>Aqua Botol</h4>
+                <span></span>
+                <p>isi 24pcs</p>
+            </a>
+        </div>
+
+        <h3>Gas</h3>
+        <div class="aqua produk-container"> <a href="detail-produk.html?id=gas-3kg" class="produk-box">
+                <h4>Gas</h4>
+                <span></span>
+                <p>Gas 3kg</p>
+            </a>
+            <a href="detail-produk.html?id=bright-gas-12kg" class="produk-box">
+                <h4>Bright gas</h4>
+                <span></span>
+                <p>12 kg</p>
+            </a>
+            <a href="detail-produk.html?id=blue-gas-12kg" class="produk-box">
+                <h4>Blue Gas</h4>
+                <span></span>
+                <p>12 kg</p>
+            </a>
+        </div>
+    </div>
+
+    <div class="hubungi-wa">
+    <a href="https://wa.me/6285224059800" target="_blank" class="wa-link">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <span>Ingin pesan barang? Hubungi kami</span>
+    </a>
+    </div>
+
+
+    <div class="tentangkami">
+        <h2>Tentang Kami</h2>
+        <p>Agen Resmi : PT DANONE, PT PERTAMINA, PT SAMATOR</p>
+        <p>Jl.Pelajar No.15, Cintaratu</p>
+        <p>Kecamatan Lakbok, Kabupaten Ciamis</p>
+        <p>Jawa Barat 46385</p>
+    </div>
+</body>
+<script>
+fetch("get_produk.php")
+  .then(res => res.json())
+  .then(data => {
+    const oksigenContainer = document.querySelector(".oksigen.produk-container");
+    const aquaContainer = document.querySelector(".aqua.produk-container");
+    
+    oksigenContainer.innerHTML = "";
+    aquaContainer.innerHTML = "";
+
+    data.forEach(p => {
+      const el = document.createElement("a");
+      el.href = `detail-produk.html?id=${p.id}`;
+      el.className = "produk-box";
+      el.innerHTML = `<h4>${p.nama}</h4><span></span><p>${p.kategori}</p>`;
+
+      if (p.kategori === "Oksigen") oksigenContainer.appendChild(el);
+      else if (p.kategori === "Aqua" || p.kategori === "Gas") aquaContainer.appendChild(el);
+    });
+  });
+</script>
+
+</html>
